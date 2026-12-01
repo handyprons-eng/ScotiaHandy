@@ -84,12 +84,9 @@ export function Footer() {
               </p>
               <p>
                 Email:{' '}
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  className="font-medium text-[#1B1E54] hover:text-[#A36200] break-all"
-                >
+                <span className="font-medium text-[#1B1E54] break-all select-all">
                   {COMPANY_INFO.email}
-                </a>
+                </span>
               </p>
               <p>Service Area: {COMPANY_INFO.serviceAreaShort}</p>
               <p className="text-xs text-slate-500">

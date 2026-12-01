@@ -43,6 +43,67 @@ export interface WhyHireItem {
   description: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+}
+
+export type VideoGroup = 'House Siding' | 'Roofing';
+
+export interface GalleryVideoItem {
+  id: string;
+  group: VideoGroup;
+  title: string;
+  location: string;
+  description: string;
+  src: string;
+  poster: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-custom-home',
+    title: 'Custom Home Exterior',
+    caption: 'Navy lap siding, architectural shingles & timber porch',
+    image: '/src/assets/images/hero_large_custom_home_1795565510785.jpg',
+    alt: 'Large two-story Nova Scotia home featuring deep navy lap siding, architectural shingle roof, double garage, and timber front porch',
+  },
+  {
+    id: 'slide-ns-home',
+    title: 'Nova Scotia Residential Craft',
+    caption: 'Siding, trim & weather-tight exterior finishing',
+    image: '/src/assets/images/hero_novascotia_home_1795561944087.jpg',
+    alt: 'Nova Scotia residential home exterior with clean siding, crisp white trim, and pitched roof',
+  },
+  {
+    id: 'slide-craftsman-siding',
+    title: 'Craftsman Siding & Trim',
+    caption: 'Horizontal lap siding with white window & fascia trim',
+    image: '/src/assets/images/gallery_large_craftsman_siding_1795565511516.jpg',
+    alt: 'Two-story craftsman home with deep navy horizontal lap siding, white trim, and cedar porch framing',
+  },
+  {
+    id: 'slide-coastal-roofing',
+    title: 'Multi-Gable Shingle Roofing',
+    caption: 'Charcoal architectural shingles & seamless gutters',
+    image: '/src/assets/images/gallery_large_coastal_roofing_1795565511097.jpg',
+    alt: 'Multi-gable Nova Scotia home with dark charcoal architectural shingle roof and white gutters',
+  },
+  {
+    id: 'slide-two-story-deck',
+    title: 'Custom Decks & Metal Spindles',
+    caption: 'Backyard decks built straight with black spindle railings',
+    image: '/src/assets/images/gallery_large_two_story_deck_1795565511422.jpg',
+    alt: 'Spacious custom backyard deck with matte black metal spindle railings behind a two-story home',
+  },
+];
+
+// Add uploaded video paths from /public/videos/ here when video files are uploaded
+export const GALLERY_VIDEOS: GalleryVideoItem[] = [];
+
 export const COMPANY_INFO = {
   name: 'ScotiaHandy Construction',
   owner: 'San C',
@@ -50,6 +111,7 @@ export const COMPANY_INFO = {
   phoneDisplay: '902-751-4819',
   phoneHref: 'tel:+19027514819',
   email: 'scotiahandy@gmail.com',
+  formspreeEndpoint: 'https://formspree.io/f/xppdeyqv',
   emailNote: 'Send project photos or estimate details anytime',
   phoneNote: 'Call or text San C for a free estimate',
   locationSummary: 'Central Nova Scotia · Free On-Site Estimates',

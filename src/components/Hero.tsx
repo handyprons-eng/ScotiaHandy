@@ -1,5 +1,12 @@
-import { ArrowRight, Phone, Star } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  Star,
+} from 'lucide-react';
+import { COMPANY_INFO, HERO_SLIDES } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroProps {
@@ -25,6 +32,36 @@ const FEATURED_STRIP = [
 ];
 
 export function Hero({ onSelectService }: HeroProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const slideCount = HERO_SLIDES.length;
+
+  const goToPrevious = () => {
+    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
+  };
+
+  const goToNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slideCount);
+  };
+
+  useEffect(() => {
+    if (isPaused || slideCount <= 1) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slideCount);
+    }, 6000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, slideCount]);
+
+  const currentSlide = HERO_SLIDES[activeIndex];
+
   return (
     <section
       id="home"
@@ -52,35 +89,37 @@ export function Hero({ onSelectService }: HeroProps) {
             {/* 5-star proof line + local service area */}
             <div className="flex flex-wrap items-center gap-2.5 mb-3">
               <div
-                className="inline-flex items-center gap-0.5 text-[#F29D12]"
+                className="inline-flex items-center gap-1 text-[#F29D12]"
                 aria-label="5 out of 5 stars"
               >
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
                     key={idx}
-                    className="w-4 h-4 fill-current"
+                    className="w-4 h-4 fill-[#F29D12] stroke-[#B87000] stroke-[1.5]"
                     aria-hidden="true"
                   />
                 ))}
               </div>
               <span className="text-sm font-semibold text-[#A36200]">
-                5-Star Homeowner Care · HRM, East Hants &amp; Truro
+                5-Star Scotian Care · HRM, East Hants &amp; Truro
               </span>
             </div>
 
             <h1
-              className="font-display font-bold text-[#1B1E54] tracking-tight leading-[1.1] max-w-xl"
+              className="font-display font-bold text-[#1B1E54] tracking-tight leading-[1.08] max-w-xl"
               style={{
-                fontSize: 'clamp(2.35rem, 4.2vw, 3.6rem)',
+                fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)',
                 textWrap: 'balance',
               }}
             >
-              Exterior Craft Built for Nova Scotia
+              Exterior Craft Built for{' '}
+              <span className="text-[#A36200]">Scotian</span> Homes
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-lg">
-              Siding, roofing, decks, sheds, and gutters—handled directly by owner
-              San C with clear quotes and spotless job sites.
+              Trusted by Scotian homeowners for siding, roofing, decks, sheds,
+              and gutters—handled directly by owner San C with clear quotes and
+              spotless job sites.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -102,15 +141,109 @@ export function Hero({ onSelectService }: HeroProps) {
             </div>
           </div>
 
-          {/* Large house photography column */}
+          {/* Responsive home slideshow column */}
           <div className="lg:col-span-6 flex">
-            <div className="w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
-              <ResilientImage
-                src={COMPANY_INFO.heroImage}
-                alt="Large two-story Nova Scotia home featuring deep navy lap siding, architectural shingle roof, double garage, and timber front porch"
-                fallbackTitle="ScotiaHandy Construction — Nova Scotia Residential Exterior Work"
-                className="w-full h-full object-cover"
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="ScotiaHandy Construction featured home photos"
+              tabIndex={0}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  goToPrevious();
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  goToNext();
+                }
+              }}
+              className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm aspect-[4/3] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[430px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B1E54]"
+            >
+              {HERO_SLIDES.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <div
+                    key={slide.id}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
+                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
+                  >
+                    <ResilientImage
+                      src={slide.image}
+                      alt={slide.alt}
+                      fallbackTitle={slide.title}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                );
+              })}
+
+              {/* Subtle bottom gradient for crisp caption & indicator legibility */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-20 bg-gradient-to-t from-[#12143B]/90 via-[#12143B]/50 to-transparent"
               />
+
+              {/* Previous / Next controls */}
+              <button
+                type="button"
+                onClick={goToPrevious}
+                aria-label="Previous home photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#1B1E54] border border-slate-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F29D12]"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Next home photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#1B1E54] border border-slate-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F29D12]"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              {/* Slide caption + small slide indicators */}
+              <div className="absolute inset-x-0 bottom-0 z-30 px-4 sm:px-5 py-3.5 flex items-end justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-display font-semibold text-sm sm:text-base text-white truncate">
+                    {currentSlide.title}
+                  </p>
+                  <p className="text-xs text-slate-200 truncate">
+                    {currentSlide.caption}
+                  </p>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Choose a home slide"
+                  className="flex items-center gap-1.5 shrink-0 pb-0.5"
+                >
+                  {HERO_SLIDES.map((slide, index) => {
+                    const isActive = index === activeIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Show slide ${index + 1}: ${slide.title}`}
+                        onClick={() => setActiveIndex(index)}
+                        className={`h-2 rounded-full transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                          isActive
+                            ? 'w-6 bg-[#F29D12]'
+                            : 'w-2 bg-white/65 hover:bg-white'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>

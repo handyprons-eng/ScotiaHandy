@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 
 const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Gallery', href: '#gallery' },
@@ -19,7 +20,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Brand mark (single clean element) */}
         <a
           href="#home"
@@ -37,7 +38,7 @@ export function Navbar() {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-700"
         >
           {NAV_LINKS.map((link) => (
             <a

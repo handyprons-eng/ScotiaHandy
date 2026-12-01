@@ -54,9 +54,7 @@ export function TestimonialsSection() {
           </div>
 
           <a
-            href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
-              'ScotiaHandy Construction — Customer Review'
-            )}`}
+            href="#contact"
             className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-[#1B1E54] bg-[#F7F8FB] border border-slate-300 hover:border-[#1B1E54] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B1E54]"
           >
             Share Your Review

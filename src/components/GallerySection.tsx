@@ -1,6 +1,13 @@
-import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
-import { GALLERY_ITEMS, GalleryItem, ServiceCategory } from '../data/siteData';
+import { useEffect, useRef, useState } from 'react';
+import { Film, Play, X } from 'lucide-react';
+import {
+  GALLERY_ITEMS,
+  GALLERY_VIDEOS,
+  GalleryItem,
+  GalleryVideoItem,
+  ServiceCategory,
+  VideoGroup,
+} from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 
 const FILTER_OPTIONS: Array<'All' | ServiceCategory> = [
@@ -11,6 +18,71 @@ const FILTER_OPTIONS: Array<'All' | ServiceCategory> = [
   'Sheds',
   'Gutters',
 ];
+
+const VIDEO_GROUPS: VideoGroup[] = ['House Siding', 'Roofing'];
+
+function GalleryVideoCard({ video }: { video: GalleryVideoItem }) {
+  const [hasStarted, setHasStarted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handlePlayClick = () => {
+    setHasStarted(true);
+    const el = videoRef.current;
+    if (el) {
+      el.play().catch(() => {
+        // User can still start playback via native controls
+      });
+    }
+  };
+
+  return (
+    <article className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+      <div className="relative aspect-video w-full bg-slate-950 border-b border-slate-200 overflow-hidden">
+        <video
+          ref={videoRef}
+          src={video.src}
+          poster={video.poster}
+          controls
+          playsInline
+          preload="metadata"
+          onPlay={() => setHasStarted(true)}
+          className="w-full h-full object-contain"
+        >
+          Your browser does not support embedded video playback.
+        </video>
+
+        {!hasStarted && (
+          <button
+            type="button"
+            onClick={handlePlayClick}
+            aria-label={`Play ${video.title} video`}
+            className="absolute inset-0 flex items-center justify-center bg-[#12143B]/35 hover:bg-[#12143B]/45 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#F29D12]"
+          >
+            <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F29D12] hover:bg-[#DC8B0A] text-[#1B1E54] shadow-lg flex items-center justify-center transition-transform hover:scale-105">
+              <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-0.5" aria-hidden="true" />
+            </span>
+          </button>
+        )}
+      </div>
+
+      <div className="p-5 flex-1 flex flex-col">
+        <p className="text-xs font-medium text-slate-500">
+          <span className="text-[#A36200] font-semibold">{video.group}</span>
+          <span className="mx-1.5" aria-hidden="true">
+            ·
+          </span>
+          <span>{video.location}</span>
+        </p>
+        <h4 className="mt-1.5 font-display font-bold text-lg text-[#1B1E54]">
+          {video.title}
+        </h4>
+        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+          {video.description}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 export function GallerySection() {
   const [activeFilter, setActiveFilter] = useState<'All' | ServiceCategory>('All');
@@ -77,7 +149,7 @@ export function GallerySection() {
           </div>
         </div>
 
-        {/* Gallery grid */}
+        {/* Gallery photo grid */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {visibleItems.map((item) => (
             <button
@@ -114,6 +186,65 @@ export function GallerySection() {
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Project Videos: House Siding & Roofing */}
+        <div className="mt-16 pt-12 border-t border-slate-200">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-[#A36200]">Project Videos</p>
+            <h3
+              className="mt-1.5 font-display font-bold text-[#1B1E54] tracking-tight text-2xl sm:text-3xl"
+              style={{ textWrap: 'balance' }}
+            >
+              House Siding &amp; Roofing Walkthroughs
+            </h3>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Press play on any clip below to view exterior workmanship up close.
+            </p>
+          </div>
+
+          <div className="mt-8 space-y-10">
+            {VIDEO_GROUPS.map((groupName) => {
+              const groupVideos = GALLERY_VIDEOS.filter(
+                (video) => video.group === groupName
+              );
+
+              return (
+                <div key={groupName}>
+                  <div className="flex items-center gap-3 mb-4">
+                    <h4 className="font-display font-bold text-lg sm:text-xl text-[#1B1E54]">
+                      {groupName}
+                    </h4>
+                    <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
+                  </div>
+
+                  {groupVideos.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                      {groupVideos.map((video) => (
+                        <GalleryVideoCard key={video.id} video={video} />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="bg-white border border-dashed border-slate-300 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
+                      <div className="w-11 h-11 rounded-lg bg-[#F7F8FB] border border-slate-200 flex items-center justify-center shrink-0">
+                        <Film className="w-5 h-5 text-[#1B1E54]" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="font-display font-semibold text-base text-[#1B1E54]">
+                          {groupName} videos ready to add
+                        </p>
+                        <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                          No uploaded {groupName.toLowerCase()} video files are in the
+                          project folder yet. Once your video files are added, they
+                          will display here with thumbnail posters and play controls.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 

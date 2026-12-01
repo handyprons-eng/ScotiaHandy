@@ -10,7 +10,7 @@ import { Footer } from './components/Footer';
 import { ServiceCategory } from './data/siteData';
 
 export default function App() {
-  const [selectedProjectType, setSelectedProjectType] = useState<string>('Siding');
+  const [selectedProjectType, setSelectedProjectType] = useState<string>('');
 
   const handleRequestEstimateForService = (
     category: ServiceCategory | 'Other'
@@ -19,6 +19,10 @@ export default function App() {
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
+      window.setTimeout(() => {
+        const nameInput = document.getElementById('contact-name');
+        nameInput?.focus({ preventScroll: true });
+      }, 350);
     }
   };
 
