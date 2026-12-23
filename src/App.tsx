@@ -1,36 +1,28 @@
-import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ServiceAreaStrip } from './components/ServiceAreaStrip';
 import { ServicesSection } from './components/ServicesSection';
+import { ProjectsSection } from './components/ProjectsSection';
+import { BeforeAfterSection } from './components/BeforeAfterSection';
 import { AboutSection } from './components/AboutSection';
-import { GallerySection } from './components/GallerySection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ServiceCategory } from './data/siteData';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 export default function App() {
-  const [selectedProjectType, setSelectedProjectType] = useState<string>('');
-
-  const handleRequestEstimateForService = (
-    category: ServiceCategory | 'Other'
-  ) => {
-    setSelectedProjectType(category);
+  const scrollToContact = () => {
     const contactEl = document.getElementById('contact');
     if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-      window.setTimeout(() => {
-        const nameInput = document.getElementById('contact-name');
-        nameInput?.focus({ preventScroll: true });
-      }, 350);
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F4F1EC] text-[#141518]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1B1E54] focus:text-white focus:rounded-md"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#141517] focus:text-[#F4F1EC]"
       >
         Skip to main content
       </a>
@@ -38,17 +30,18 @@ export default function App() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        <Hero onSelectService={(service) => setSelectedProjectType(service)} />
-        <ServicesSection
-          onRequestEstimateForService={handleRequestEstimateForService}
-        />
+        <Hero />
+        <ServiceAreaStrip />
+        <ServicesSection onRequestEstimate={scrollToContact} />
+        <ProjectsSection />
+        <BeforeAfterSection />
         <AboutSection />
-        <GallerySection />
         <TestimonialsSection />
-        <ContactSection selectedProjectType={selectedProjectType} />
+        <ContactSection />
       </main>
 
       <Footer />
+      <OfflineIndicator />
     </div>
   );
 }

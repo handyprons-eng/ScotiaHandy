@@ -1,6 +1,6 @@
 {
   "name": "ScotiaHandy Construction",
-  "description": "Residential construction and exterior home improvements serving HRM, East Hants, and Truro, Nova Scotia. Siding, roofing, decks, sheds, and gutters.",
+  "description": "Owner-led home renovations, custom kitchens, bathrooms, vinyl siding, architectural shingle roofing, flooring, decks, and new builds across HRM, East Hants, and Truro.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

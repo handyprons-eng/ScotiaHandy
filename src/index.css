@@ -3,22 +3,30 @@
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-logo-navy-950: #12143b;
-  --color-logo-navy-900: #1b1e54;
-  --color-logo-navy-800: #25296e;
-  --color-logo-gold-500: #f29d12;
-  --color-logo-gold-600: #dc8b0a;
-  --color-logo-gold-text: #a36200;
-  --color-surface-50: #f7f8fb;
+  --color-arch-obsidian: #141517;
+  --color-arch-charcoal: #1c1e22;
+  --color-arch-graphite: #292c32;
+  --color-arch-warm: #f4f1ec;
+  --color-arch-stone: #e7e2d9;
+  --color-arch-gold: #b89364;
+  --color-arch-gold-hover: #a58052;
+  --color-arch-gold-text: #7c5c34;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
     font-family: var(--font-sans);
+    background-color: var(--color-arch-warm);
+    color: var(--color-arch-obsidian);
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -26,11 +34,80 @@
     html {
       scroll-behavior: auto;
     }
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Smooth architectural hero ken-burns motion */
+@keyframes arch-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.8%, -0.4%, 0);
+  }
+}
+
+.hero-zoom-active {
+  animation: arch-ken-burns 8.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform;
+}
+
+.hero-zoom-paused {
+  animation-play-state: paused;
+}
+
+/* Smooth hero progress fill bar */
+@keyframes hero-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: hero-progress-fill 6s linear forwards;
+}
+
+.hero-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle section entrance reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hide scrollbars cleanly on touch carousels while keeping scroll functional */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

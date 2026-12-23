@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ScotiaHandy Construction">
+  <rect width="512" height="512" fill="#141517" />
+  <path d="M96 244 L256 122 L416 244" fill="none" stroke="#B89364" stroke-width="26" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M136 276 V384 H376 V276" fill="none" stroke="#F4F1EC" stroke-width="20" stroke-linecap="square" />
+  <text x="256" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-4" fill="#F4F1EC">SH</text>
+</svg>
